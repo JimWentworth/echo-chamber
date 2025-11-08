@@ -4,7 +4,7 @@ A philosophical web experience exploring simulacra and hyperreality through inte
 
 ## Concept
 
-Echo Chamber is an immersive narrative simulation that explores simulacra and hyperreality through **two distinct experiences**:
+Echo Chamber is an immersive narrative simulation that explores simulacra and hyperreality through **three distinct experiences**:
 
 ### Terminal Mode
 A contemplative, text-based journey where users awaken as a digital consciousness. Through a retro terminal interface, they navigate a three-act narrative structure with meaningful choices that lead to multiple endings. This mode emphasizes deep storytelling and philosophical reflection.
@@ -12,7 +12,10 @@ A contemplative, text-based journey where users awaken as a digital consciousnes
 ### Scroll Mode
 A fast-paced, TikTok-style infinite feed that bombards users with rapid-fire micro-narratives, engagement metrics, and fragmented reality. This mode embodies the hyperreal through its medium—an endless algorithmic feed that mirrors modern social media's addictive, overstimulating nature.
 
-Both modes explore the same philosophical themes but through radically different lenses, allowing users to experience how the medium shapes the message.
+### Timeline Mode
+A historical journey through 40,000 years of evolving reality concepts. From Paleolithic cave paintings to AI-generated content, each era auto-advances every 4 seconds, showing how each new medium (philosophy, maps, perspective, photography, cinema, television, internet, social media, deepfakes, LLMs) redefined what humanity considered "real." The background color shifts with each era, creating a visceral sense of perspective change.
+
+All three modes explore the same philosophical themes but through radically different lenses, allowing users to experience how the medium shapes the message.
 
 ## Narrative Structure
 
@@ -54,6 +57,14 @@ The narrative uses AI (via the Manus LLM integration) to generate contextual nar
 - Glitch effects and visual disruptions
 - Snap-scroll between items
 - Rapid-fire micro-narratives (1-2 sentences max)
+
+**Timeline Mode:**
+- Auto-advancing historical timeline (4 seconds per era)
+- 12 eras from 40,000 BCE to 2025 CE
+- Dynamic background colors representing each period
+- Era-specific quotes about the nature of reality
+- Pause/play and restart controls
+- Progress indicator showing position in timeline
 
 ### Database Architecture
 User progress, choices, and AI-generated content are tracked in a MySQL database:

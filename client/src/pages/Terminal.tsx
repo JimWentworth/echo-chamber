@@ -2,8 +2,9 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { Loader2, Terminal as TerminalIcon } from "lucide-react";
+import { Loader2, Terminal as TerminalIcon, Home } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "wouter";
 
 interface Message {
   type: "system" | "narration" | "choice" | "user";
@@ -24,6 +25,7 @@ export default function Terminal() {
   const getNarrationMutation = trpc.narrative.getNarration.useMutation();
   const makeChoiceMutation = trpc.narrative.makeChoice.useMutation();
   const resetMutation = trpc.narrative.reset.useMutation();
+  const [, setLocation] = useLocation();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -262,8 +264,19 @@ export default function Terminal() {
           </div>
         </div>
 
-        <div className="mt-4 text-center text-xs text-muted-foreground font-mono">
-          A philosophical exploration of AI, identity, and reality
+        <div className="mt-4 flex items-center justify-center gap-4">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setLocation("/")}
+            className="font-mono"
+          >
+            <Home className="w-4 h-4 mr-2" />
+            BACK TO MODES
+          </Button>
+          <div className="text-xs text-muted-foreground font-mono">
+            A philosophical exploration of AI, identity, and reality
+          </div>
         </div>
       </div>
     </div>

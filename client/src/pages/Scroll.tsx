@@ -2,8 +2,9 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { Heart, MessageCircle, Share2, Loader2, Eye, Sparkles } from "lucide-react";
+import { Heart, MessageCircle, Share2, Loader2, Eye, Sparkles, Home } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "wouter";
 
 interface FeedItem {
   id: string;
@@ -35,6 +36,7 @@ export default function Scroll() {
   const containerRef = useRef<HTMLDivElement>(null);
   const lastItemRef = useRef<HTMLDivElement>(null);
   const generateCount = useRef(0);
+  const [, setLocation] = useLocation();
 
   const getNarrationMutation = trpc.narrative.getNarration.useMutation();
 
@@ -238,6 +240,14 @@ export default function Scroll() {
 
       {/* Controls */}
       <div className="fixed bottom-8 right-8 flex flex-col gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setLocation("/")}
+          className="font-mono"
+        >
+          <Home className="w-4 h-4" />
+        </Button>
         <Button
           size="sm"
           variant={autoScroll ? "default" : "outline"}
