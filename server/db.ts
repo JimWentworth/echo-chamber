@@ -1,11 +1,19 @@
-import { eq } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, 
+  users, 
+  narrativeProgress, 
+  userChoices, 
+  narrativeCache,
+  InsertNarrativeProgress,
+  InsertUserChoice,
+  InsertNarrativeCache
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -89,4 +97,105 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Narrative Progress Functions
+export async function getNarrativeProgress(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const result = await db
+    .select()
+    .from(narrativeProgress)
+    .where(eq(narrativeProgress.userId, userId))
+    .limit(1);
+    
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function createNarrativeProgress(data: InsertNarrativeProgress) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(narrativeProgress).values(data);
+}
+
+export async function updateNarrativeProgress(
+  userId: number, 
+  updates: Partial<InsertNarrativeProgress>
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db
+    .update(narrativeProgress)
+    .set(updates)
+    .where(eq(narrativeProgress.userId, userId));
+}
+
+// User Choice Functions
+export async function recordUserChoice(choice: InsertUserChoice) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(userChoices).values(choice);
+}
+
+export async function getUserChoices(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(userChoices)
+    .where(eq(userChoices.userId, userId))
+    .orderBy(userChoices.timestamp);
+}
+
+export async function getUserChoiceForScene(userId: number, sceneId: string) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const result = await db
+    .select()
+    .from(userChoices)
+    .where(
+      and(
+        eq(userChoices.userId, userId),
+        eq(userChoices.sceneId, sceneId)
+      )
+    )
+    .orderBy(desc(userChoices.timestamp))
+    .limit(1);
+    
+  return result.length > 0 ? result[0] : null;
+}
+
+// Narrative Cache Functions
+export async function getCachedNarrative(
+  userId: number, 
+  sceneId: string, 
+  contentType: string
+) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const result = await db
+    .select()
+    .from(narrativeCache)
+    .where(
+      and(
+        eq(narrativeCache.userId, userId),
+        eq(narrativeCache.sceneId, sceneId),
+        eq(narrativeCache.contentType, contentType)
+      )
+    )
+    .limit(1);
+    
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function cacheNarrative(data: InsertNarrativeCache) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(narrativeCache).values(data);
+}

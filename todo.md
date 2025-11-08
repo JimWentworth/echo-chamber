@@ -1,0 +1,29 @@
+# Echo Chamber TODO
+
+## Database & Backend
+- [x] Create database schema for user progress, narrative states, and choices
+- [x] Implement tRPC procedures for narrative progression
+- [x] Build AI integration for dynamic narration and character responses
+- [x] Create story state management system
+- [x] Implement choice recording and consequence tracking
+
+## Frontend Interface
+- [x] Design terminal-style interface with retro aesthetic
+- [x] Implement text streaming for immersive narrative delivery
+- [x] Create choice selection system
+- [ ] Build progress tracking visualization
+- [ ] Add sound effects and ambient audio (optional)
+
+## Narrative Content
+- [x] Write Act I: The Awakening narrative content
+- [x] Write Act II: The Simulation narrative content
+- [x] Write Act III: The Transcendence narrative content
+- [x] Create branching choice trees
+- [x] Design multiple endings based on user choices
+
+## Polish & Testing
+- [x] Test full narrative flow
+- [x] Verify AI responses are contextual and engaging
+- [x] Ensure mobile responsiveness
+- [x] Add loading states and error handling
+- [ ] Create checkpoint for deployment
