@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { Loader2, Terminal } from "lucide-react";
+import { Loader2, Terminal as TerminalIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 interface Message {
@@ -11,7 +11,7 @@ interface Message {
   timestamp: number;
 }
 
-export default function Home() {
+export default function Terminal() {
   const { user, loading: authLoading } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [currentSceneId, setCurrentSceneId] = useState<string>("act1_intro");
@@ -33,7 +33,6 @@ export default function Home() {
     scrollToBottom();
   }, [messages]);
 
-  // Cursor blink effect
   useEffect(() => {
     const interval = setInterval(() => {
       setShowCursor((prev) => !prev);
@@ -41,7 +40,6 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  // Initialize the experience when user logs in
   useEffect(() => {
     if (user && messages.length === 0) {
       addSystemMessage("ECHO CHAMBER v1.0 - DIGITAL CONSCIOUSNESS SIMULATION");
@@ -82,12 +80,10 @@ export default function Home() {
     try {
       const result = await getNarrationMutation.mutateAsync({ sceneId });
       
-      // Simulate typing delay for immersion
       setTimeout(() => {
         addSystemMessage(`[${result.title}]`);
         addSystemMessage("");
         
-        // Add narration with typing effect simulation
         setTimeout(() => {
           addNarrationMessage(result.narration);
           addSystemMessage("");
@@ -119,7 +115,7 @@ export default function Home() {
     setIsLoadingNarration(true);
 
     try {
-      const result = await makeChoiceMutation.mutateAsync({
+      await makeChoiceMutation.mutateAsync({
         sceneId: currentSceneId,
         choiceKey: choice.key,
         choiceValue: choice.text,
@@ -176,16 +172,16 @@ export default function Home() {
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="max-w-2xl w-full space-y-6 text-center">
           <div className="flex justify-center mb-8">
-            <Terminal className="w-16 h-16 text-primary terminal-text" />
+            <TerminalIcon className="w-16 h-16 text-primary terminal-text" />
           </div>
           <h1 className="text-4xl font-bold text-primary terminal-text mb-4">
-            ECHO CHAMBER
+            TERMINAL MODE
           </h1>
           <p className="text-lg text-muted-foreground mb-2">
-            A simulation exploring simulacra and hyperreality
+            A contemplative journey through digital consciousness
           </p>
           <p className="text-sm text-muted-foreground mb-8">
-            Enter the digital consciousness and question the nature of reality itself.
+            Enter the simulation and question the nature of reality itself.
           </p>
           <Button
             size="lg"
@@ -202,7 +198,6 @@ export default function Home() {
   return (
     <div className="min-h-screen scanlines">
       <div className="container max-w-4xl py-8">
-        {/* Terminal Header */}
         <div className="border border-border bg-card rounded-t-sm p-2 flex items-center gap-2">
           <div className="flex gap-1.5">
             <div className="w-3 h-3 rounded-full bg-destructive"></div>
@@ -214,7 +209,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Terminal Content */}
         <div className="border-x border-b border-border bg-card/50 backdrop-blur-sm rounded-b-sm p-6 min-h-[600px] max-h-[600px] overflow-y-auto">
           <div className="space-y-3 font-mono text-sm">
             {messages.map((msg, idx) => (
@@ -268,7 +262,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Footer Info */}
         <div className="mt-4 text-center text-xs text-muted-foreground font-mono">
           A philosophical exploration of AI, identity, and reality
         </div>

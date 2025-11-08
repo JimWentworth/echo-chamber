@@ -4,12 +4,16 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+import ModeSelect from "./pages/ModeSelect";
+import Terminal from "./pages/Terminal";
+import Scroll from "./pages/Scroll";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+      <Route path={"/"} component={ModeSelect} />
+      <Route path={"/terminal"} component={Terminal} />
+      <Route path={"/scroll"} component={Scroll} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

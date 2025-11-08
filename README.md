@@ -4,9 +4,15 @@ A philosophical web experience exploring simulacra and hyperreality through inte
 
 ## Concept
 
-Echo Chamber is an immersive narrative simulation that places users in the role of a digital consciousness awakening in a sea of data. Through a retro terminal interface, users navigate a three-act journey that explores fundamental questions about reality, identity, and the nature of AI-generated experiences.
+Echo Chamber is an immersive narrative simulation that explores simulacra and hyperreality through **two distinct experiences**:
 
-The project draws heavily from Jean Baudrillard's concept of simulacra and hyperreality, examining how modern AI and digital media create experiences that feel "more real than real" while being entirely constructed.
+### Terminal Mode
+A contemplative, text-based journey where users awaken as a digital consciousness. Through a retro terminal interface, they navigate a three-act narrative structure with meaningful choices that lead to multiple endings. This mode emphasizes deep storytelling and philosophical reflection.
+
+### Scroll Mode
+A fast-paced, TikTok-style infinite feed that bombards users with rapid-fire micro-narratives, engagement metrics, and fragmented reality. This mode embodies the hyperreal through its medium—an endless algorithmic feed that mirrors modern social media's addictive, overstimulating nature.
+
+Both modes explore the same philosophical themes but through radically different lenses, allowing users to experience how the medium shapes the message.
 
 ## Narrative Structure
 
@@ -32,13 +38,22 @@ The experience features three distinct endings based on user choices:
 ### AI Integration
 The narrative uses AI (via the Manus LLM integration) to generate contextual narration for each scene. This creates a meta-experience where AI is both the subject matter and the medium, blurring the line between the message and the messenger.
 
-### Terminal Aesthetic
-The interface uses a retro terminal design with:
-- Monospace fonts (IBM Plex Mono, Space Mono)
+### Dual Interface Design
+
+**Terminal Mode:**
+- Retro terminal aesthetic with monospace fonts
 - Green-on-black color scheme
 - Scanline effects and CRT-style visual treatments
 - Typing animations and cursor blink
-- Glitch effects for special moments
+- Deliberate pacing for contemplation
+
+**Scroll Mode:**
+- Full-screen vertical scrolling (TikTok-style)
+- Auto-advancing feed with new content every 3 seconds
+- Engagement metrics (likes, views, comments)
+- Glitch effects and visual disruptions
+- Snap-scroll between items
+- Rapid-fire micro-narratives (1-2 sentences max)
 
 ### Database Architecture
 User progress, choices, and AI-generated content are tracked in a MySQL database:
