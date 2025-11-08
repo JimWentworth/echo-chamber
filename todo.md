@@ -49,3 +49,12 @@
 - [x] Create philosophical commentary for each period
 - [x] Test navigation between all three modes
 - [x] Save final checkpoint with all three modes
+
+## Scroll Mode Enhancements
+- [x] Add click/tap to advance to next item immediately
+- [x] Expand content variety (questions, quotes, timeline refs, glitches)
+- [x] Add fake notifications and engagement bait
+- [x] Create existential memes and viral-style content
+- [x] Add more visual variety and randomization
+- [x] Test click interaction and content flow
+- [x] Save checkpoint with enhanced Scroll Mode
